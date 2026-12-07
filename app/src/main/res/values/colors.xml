@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bright_blue">#AFCCE4</color>
+    <color name="medium_dark_blue">#0B23A6</color>
+    <color name="grey">#D9DDE0</color>
+
+    <!-- новая палитра чата -->
+    <color name="brand_blue">#2B50D6</color>
+    <color name="brand_blue_dark">#1E3AA8</color>
+    <color name="brand_blue_soft">#DCE3FB</color>
+    <color name="chat_background">#F4F6FA</color>
+    <color name="bubble_incoming">#FFFFFF</color>
+    <color name="input_background">#EEF1F7</color>
+    <color name="text_primary">#1B1F2A</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="divider">#E6E9F0</color>
+    <color name="online_green">#2ECC71</color>
+
+
+    <color name="overdue_red">#D93025</color>
+
+    <!-- семантические цвета: в values-night/colors.xml у них свои значения для тёмной темы -->
+    <color name="surface">#FFFFFF</color>
+    <color name="header_bg">#2B50D6</color>
+    <color name="bubble_outgoing">#2B50D6</color>
+    <color name="link_blue">#2B50D6</color>
+    <color name="avatar_bg">#DCE3FB</color>
+    <color name="danger">#D93025</color>
+</resources>

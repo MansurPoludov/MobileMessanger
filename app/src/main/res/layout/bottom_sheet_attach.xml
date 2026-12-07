@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="16dp">
+
+    <!-- Ручка панели -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/sheet_handle_bg" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="24dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="12dp"
+        android:text="Отправить"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <TextView
+        android:id="@+id/attach_photo"
+        style="@style/MessageActionItem"
+        android:drawableStart="@drawable/ic_image"
+        android:text="Фото" />
+
+    <TextView
+        android:id="@+id/attach_video"
+        style="@style/MessageActionItem"
+        android:drawableStart="@drawable/ic_video"
+        android:text="Видео" />
+
+    <TextView
+        android:id="@+id/attach_file"
+        style="@style/MessageActionItem"
+        android:drawableStart="@drawable/ic_file"
+        android:text="Файл (Word, PDF и другие)" />
+
+</LinearLayout>

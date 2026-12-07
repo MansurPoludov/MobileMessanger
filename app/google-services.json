@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "528344507209",
+    "project_id": "androidmessenger-ae622",
+    "storage_bucket": "androidmessenger-ae622.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:528344507209:android:3180719a8ba88ce4617098",
+        "android_client_info": {
+          "package_name": "com.example.androidmessenger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsoXSb936k0X0OLBvpOCMzkY4l5eVMSWY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

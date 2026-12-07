@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- линия между чатами: начинается от текста, а не от края экрана -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:insetLeft="84dp" android:insetRight="16dp">
+    <shape android:shape="rectangle">
+        <size android:height="1dp"/>
+        <solid android:color="@color/divider"/>
+    </shape>
+</inset>

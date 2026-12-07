@@ -1,0 +1,79 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        DayNight: тема сама переключается между светлой и тёмной.
+        Какую именно включать (светлую, тёмную или как в системе) выбирает пользователь
+        в профиле, это делает AppSettings.applyTheme().
+        Цвета для тёмной темы лежат в values-night/colors.xml.
+    -->
+    <style name="Base.Theme.AndroidMessenger" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.App.BottomSheetDialog</item>
+        <item name="materialButtonStyle">@style/Widget.App.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.App.Button.Outlined</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <!-- подсветка активной вкладки в нижнем меню -->
+        <item name="colorSecondaryContainer">@color/avatar_bg</item>
+        <item name="colorOnSecondaryContainer">@color/brand_blue_dark</item>
+        <!-- цвета диалогов и кнопок «Отмена» / «Закрыть» -->
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <!-- свою тёмную тему мы рисуем сами, автозатемнение оболочкой телефона не нужно -->
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+    </style>
+
+    <style name="Theme.AndroidMessenger" parent="Base.Theme.AndroidMessenger" />
+
+    <!-- строка в меню действий над сообщением -->
+    <style name="MessageActionItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">20dp</item>
+        <item name="android:drawableTint">@color/text_secondary</item>
+    </style>
+
+    <!-- кнопка-ссылка под адресом приглашения в группу -->
+    <style name="InfoLinkAction">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textColor">@color/link_blue</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Нижние панели в цвет приложения (по умолчанию у Material 3 они лиловатые) -->
+    <style name="ThemeOverlay.App.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.App.BottomSheet</item>
+    </style>
+    <style name="Widget.App.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface</item>
+    </style>
+
+    <!-- Единый вид кнопок: скруглённые углы и достаточная высота -->
+    <style name="Widget.App.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+    <style name="Widget.App.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="16dp">
+
+    <!-- Ручка панели -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/sheet_handle_bg" />
+
+    <!-- Начало сообщения, к которому относятся действия -->
+    <TextView
+        android:id="@+id/action_preview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:paddingStart="24dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="12dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <TextView
+        android:id="@+id/action_translate"
+        style="@style/MessageActionItem"
+        android:drawableStart="@drawable/baseline_translate_24"
+        android:text="Перевести" />
+
+    <TextView
+        android:id="@+id/action_copy"
+        style="@style/MessageActionItem"
+        android:drawableStart="@drawable/ic_action_copy"
+        android:text="Копировать" />
+
+    <TextView
+        android:id="@+id/action_make_task"
+        style="@style/MessageActionItem"
+        android:drawableStart="@drawable/ic_action_task"
+        android:text="Сделать задачей" />
+
+    <TextView
+        android:id="@+id/action_delete"
+        style="@style/MessageActionItem"
+        android:drawableStart="@drawable/ic_action_delete"
+        android:drawableTint="@color/danger"
+        android:text="Удалить"
+        android:textColor="@color/danger" />
+
+</LinearLayout>

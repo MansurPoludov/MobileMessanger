@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Тёмная тема: те же имена цветов, другие значения -->
+<resources>
+    <color name="surface">#161B28</color>
+    <color name="chat_background">#0E121C</color>
+    <color name="bubble_incoming">#1F2638</color>
+    <color name="bubble_outgoing">#3354D1</color>
+    <color name="input_background">#252D42</color>
+    <color name="text_primary">#E8EBF2</color>
+    <color name="text_secondary">#98A1B5</color>
+    <color name="divider">#2A3248</color>
+    <color name="header_bg">#1A2342</color>
+    <color name="link_blue">#8FA8FF</color>
+    <color name="avatar_bg">#2A3558</color>
+    <color name="brand_blue_soft">#B9C6F5</color>
+    <color name="brand_blue_dark">#DCE3FB</color>
+    <color name="danger">#F28B82</color>
+    <color name="overdue_red">#F28B82</color>
+    <!-- экраны входа и регистрации -->
+    <color name="bright_blue">#131A2E</color>
+    <color name="medium_dark_blue">#4468E8</color>
+</resources>
