@@ -99,6 +99,12 @@ public class ChatActivity extends AppCompatActivity
 
     // Подписка на статус собеседника (в сети / был(а) ...)
     private DatabaseReference statusRef;
+
+    // Блокировка: я заблокировал собеседника / собеседник заблокировал меня
+    private boolean iBlocked = false;
+    private boolean blockedMe = false;
+    private DatabaseReference iBlockedRef, blockedMeRef;
+    private ValueEventListener iBlockedListener, blockedMeListener;
     private ValueEventListener statusListener;
 
     // ---- "печатает..." ----
@@ -160,6 +166,15 @@ public class ChatActivity extends AppCompatActivity
     private String uploadRequestId = null;   // id загрузки в Cloudinary (нужен для отмены)
     private File uploadingFile = null;
     private int uploadToken = 0;             // меняется при каждой отправке и отмене: старые ответы игнорируются
+
+    // Профиль собеседника: кнопка «Задача» возвращается сюда и открывает окно создания задачи
+    private final ActivityResultLauncher<Intent> infoLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null
+                        && result.getData().getBooleanExtra(ChatInfoActivity.RESULT_CREATE_TASK, false)) {
+                    showCreateTaskDialog("");
+                }
+            });
 
     private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
@@ -225,6 +240,11 @@ public class ChatActivity extends AppCompatActivity
         }
         isGroup = ChatUtil.isGroupId(chatId);
 
+        // Пришли из чужого профиля по кнопке «Задача»: сразу открываем создание задачи
+        if (getIntent().getBooleanExtra("createTask", false)) {
+            binding.getRoot().post(() -> showCreateTaskDialog(""));
+        }
+
         // Шапка: кому пишем
         String chatName = getIntent().getStringExtra("chatName");
         binding.chatTitleTv.setText(chatName != null ? chatName : "Chat");
@@ -234,6 +254,7 @@ public class ChatActivity extends AppCompatActivity
         } else {
             loadAvatar(getIntent().getStringExtra("userId"));
             observeStatus(getIntent().getStringExtra("userId"));
+            observeBlocks(getIntent().getStringExtra("userId"));
         }
         binding.chatBackBtn.setOnClickListener(v -> finish());
         // Нажатие на аватар или имя в шапке открывает профиль (у группы - информацию о ней)
@@ -404,6 +425,9 @@ public class ChatActivity extends AppCompatActivity
             if (userId == null) return;
             intent.putExtra(ChatInfoActivity.EXTRA_USER_ID, userId);
             intent.putExtra(ChatInfoActivity.EXTRA_NAME, binding.chatTitleTv.getText().toString());
+            intent.putExtra(ChatInfoActivity.EXTRA_FROM_CHAT, true);   // профиль открыт из этого чата
+            infoLauncher.launch(intent);
+            return;
         }
         startActivity(intent);
     }
@@ -1062,12 +1086,70 @@ public class ChatActivity extends AppCompatActivity
                 });
     }
 
+    // ---- блокировка ----
+
+    private void observeBlocks(String other) {
+        FirebaseUser me = FirebaseAuth.getInstance().getCurrentUser();
+        if (other == null || me == null) return;
+        DatabaseReference root = FirebaseDatabase.getInstance(DB_URL).getReference();
+
+        iBlockedRef = root.child("Blocked").child(me.getUid()).child(other);
+        iBlockedListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                iBlocked = snapshot.exists();
+                renderBlocked(other);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) { }
+        };
+        iBlockedRef.addValueEventListener(iBlockedListener);
+
+        blockedMeRef = root.child("BlockedBy").child(me.getUid()).child(other);
+        blockedMeListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                blockedMe = snapshot.exists();
+                renderBlocked(other);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) { }
+        };
+        blockedMeRef.addValueEventListener(blockedMeListener);
+    }
+
+    // Строку ввода закрывает плашка: "Вы заблокировали..." с кнопкой, либо просто пояснение
+    private void renderBlocked(String other) {
+        boolean blocked = iBlocked || blockedMe;
+        binding.blockedBar.setVisibility(blocked ? View.VISIBLE : View.GONE);
+        if (!blocked) return;
+        if (recording) voiceRecorder.cancel();
+
+        if (iBlocked) {
+            binding.blockedTextTv.setText("Вы заблокировали этого пользователя");
+            binding.unblockTv.setVisibility(View.VISIBLE);
+            binding.unblockTv.setOnClickListener(v ->
+                    com.example.androidmessenger.utils.BlockUtil.setBlocked(other, false, ok -> {
+                        if (!ok) Toast.makeText(this, "Не удалось разблокировать", Toast.LENGTH_SHORT).show();
+                    }));
+        } else {
+            binding.blockedTextTv.setText("Вы не можете писать этому пользователю");
+            binding.unblockTv.setVisibility(View.GONE);
+        }
+    }
+
     private void sendMessage(String chatId, String message, String date) {
         sendMessage(chatId, message, date, null);
     }
 
     // extra - дополнительные поля вложения (type, mediaUrl, ...). У обычного текста их нет
     private void sendMessage(String chatId, String message, String date, Map<String, Object> extra) {
+        if (iBlocked || blockedMe) {   // на всякий случай: сюда сходятся все способы отправки
+            Toast.makeText(this, "Отправка недоступна", Toast.LENGTH_SHORT).show();
+            return;
+        }
         DatabaseReference chatRef = FirebaseDatabase.getInstance(DB_URL).getReference()
                 .child("Chats").child(chatId);
 
@@ -1364,6 +1446,8 @@ public class ChatActivity extends AppCompatActivity
         if (statusRef != null && statusListener != null) {
             statusRef.removeEventListener(statusListener);
         }
+        if (iBlockedRef != null && iBlockedListener != null) iBlockedRef.removeEventListener(iBlockedListener);
+        if (blockedMeRef != null && blockedMeListener != null) blockedMeRef.removeEventListener(blockedMeListener);
 
         if (recording) voiceRecorder.cancel();
         if (modelDownload != null) modelDownload.cancel();

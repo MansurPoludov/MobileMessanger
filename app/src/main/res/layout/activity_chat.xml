@@ -343,6 +343,44 @@
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_mic" />
         </FrameLayout>
+
+        <!-- Закрывает строку ввода, если собеседник заблокирован (или заблокировал вас) -->
+        <LinearLayout
+            android:id="@+id/blocked_bar"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@color/surface"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="8dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/blocked_text_tv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/unblock_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/ubuntu_medium"
+                android:padding="12dp"
+                android:text="Разблокировать"
+                android:textColor="@color/link_blue"
+                android:textSize="14sp" />
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

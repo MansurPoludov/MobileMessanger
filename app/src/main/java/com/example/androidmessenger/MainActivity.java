@@ -70,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         EdgeToEdge.enable(this);
         setContentView(binding.getRoot());
+        com.example.androidmessenger.utils.UserLocale.publish();   // язык и часовой пояс для профиля
 
         if (FirebaseAuth.getInstance().getCurrentUser()==null){
             startActivity(new Intent(MainActivity.this,LoginActivity.class));

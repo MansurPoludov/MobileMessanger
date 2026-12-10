@@ -168,7 +168,8 @@ public class ChatUtil {
                 );
     }
 
-    private static String generateChatId(String userId1, String userId2){
+    // Id личного чата: два uid в алфавитном порядке, поэтому у обоих собеседников он одинаковый
+    public static String generateChatId(String userId1, String userId2){
         return userId1.compareTo(userId2) < 0 ? userId1 + userId2 : userId2 + userId1;
     }
 

@@ -143,6 +143,7 @@ public class ProfileFragment extends Fragment {
                     .setTitle("Переводить на")
                     .setSingleChoiceItems(names, checked, (dialog, which) -> {
                         AppSettings.setTranslateLang(tags.get(which));
+                        com.example.androidmessenger.utils.UserLocale.publish();
                         dialog.dismiss();
                         renderSettings();
                     })
